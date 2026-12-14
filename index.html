@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>أتيليه النخبة | L'Étoile Haute Couture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. الهيدر العلوي (Navbar) -->
+  <header class="navbar glass-nav">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="brand-crown">👑</span>
+        <div>
+          <h1 id="atelier-name">أتيليه النخبة</h1>
+          <small id="atelier-en">L'ÉTOILE HAUTE COUTURE</small>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="fav-filter-btn" class="icon-pill" title="المفضلة">
+          ❤️ <span id="fav-count">0</span>
+        </button>
+        <button id="size-guide-btn" class="outline-gold-btn">📏 دليل المقاسات</button>
+        <button id="book-general-btn" class="gold-btn">احجزي ميعاد بروفة</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. الواجهة الرئيسية (Hero Section) -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <span class="luxury-tag">✨ كولكشن 2027 الملكي • بيع وإيجار</span>
+      <h2>إطلالة ملكية تخطف الأنظار في ليلتك المميزة</h2>
+      <p id="atelier-desc">
+        تصميمات حصرية من أرقى الخامات والتطريز اليدوي، متاحة للبيع أو الإيجار أول لبسة مع خدمة تعديل المقاسات مجاناً.
+      </p>
+
+      <!-- شريط البحث السريع -->
+      <div class="search-bar glass-panel">
+        <input type="text" id="search-input" placeholder="ابحثي باسم الفستان، اللون، أو الكود (مثلاً: #101)..." />
+        <button id="clear-search" class="clear-search hidden">✖</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. شريط الفلترة والتصنيفات -->
+  <section class="filters-section container">
+    <div class="categories-tabs" id="category-tabs">
+      <button class="tab-btn active" data-cat="all">الكل ✨</button>
+      <button class="tab-btn" data-cat="wedding">فساتين زفاف 👰</button>
+      <button class="tab-btn" data-cat="soiree">سواريه وخطوبة 💫</button>
+      <button class="tab-btn" data-cat="hijab">فساتين محجبات 👑</button>
+    </div>
+
+    <div class="sub-filters">
+      <select id="type-filter" class="dark-select">
+        <option value="all">الكل (بيع وإيجار)</option>
+        <option value="rent">متاح للإيجار فقط</option>
+        <option value="sale">متاح للبيع فقط</option>
+      </select>
+
+      <select id="sort-filter" class="dark-select">
+        <option value="featured">الترتيب: المميز أولاً</option>
+        <option value="price-asc">السعر: من الأقل للأعلى</option>
+        <option value="price-desc">السعر: من الأعلى للأقل</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- 4. شبكة عرض الفساتين (Dresses Catalog Grid) -->
+  <main class="container catalog-section">
+    <div class="results-header">
+      <span id="results-count">جاري تحميل الكولكشن...</span>
+    </div>
+
+    <div id="dresses-grid" class="dresses-grid">
+      <!-- الكروت بتتبني ديناميكياً من ملف script.js -->
+    </div>
+  </main>
+
+  <!-- 5. قسم مميزات الأتيليه والفروع -->
+  <section class="features-banner container">
+    <div class="feature-card glass-panel">
+      <span>🪡</span>
+      <h4>تظبيط المقاس مجاناً</h4>
+      <p>فريق خياطة محترف لتعديل الفستان على مقاسك بالظبط قبل المناسبة.</p>
+    </div>
+    <div class="feature-card glass-panel">
+      <span>✨</span>
+      <h4>إيجار أول لبسة</h4>
+      <p>إمكانية تفصيل أو استئجار موديلات جديدة تماماً لأول مرة.</p>
+    </div>
+    <div class="feature-card glass-panel">
+      <span>📍</span>
+      <h4>عنوان الأتيليه</h4>
+      <p id="atelier-address">القاهرة - التجمع الخامس / المعادي</p>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer class="footer">
+    <p>© 2027 <strong id="footer-name">أتيليه النخبة</strong> — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <!-- 6. نافذة تفاصيل الفستان والحجز (Quick View Modal) -->
+  <div id="dress-modal" class="modal hidden">
+    <div class="modal-backdrop" id="close-dress-backdrop"></div>
+    <div class="modal-card glass-panel">
+      <button id="close-dress-btn" class="close-btn">✖</button>
+
+      <div class="modal-grid">
+        <!-- معرض الصور والتقريب -->
+        <div class="modal-gallery">
+          <div class="main-img-wrap" id="zoom-container">
+            <img id="m-main-img" src="" alt="صورة الفستان" />
+            <span class="zoom-hint">🔍 مرري أو اضغطي للتقريب</span>
+          </div>
+          <div id="m-thumbs" class="thumbs-row"></div>
+        </div>
+
+        <!-- تفاصيل الفستان وخيارات الطلب -->
+        <div class="modal-details">
+          <div class="m-top-meta">
+            <span id="m-code" class="code-badge">#101</span>
+            <span id="m-cat-label" class="cat-badge">سواريه</span>
+          </div>
+          <h3 id="m-title">اسم الفستان</h3>
+          <p id="m-desc" class="m-description"></p>
+
+          <div class="price-box">
+            <div id="m-rent-price-box" class="price-tag">
+              <small>سعر الإيجار</small>
+              <strong id="m-rent-price">0 ج.م</strong>
+            </div>
+            <div id="m-sale-price-box" class="price-tag">
+              <small>سعر البيع</small>
+              <strong id="m-sale-price">0 ج.م</strong>
+            </div>
+          </div>
+
+          <!-- اختيار نوع الطلب -->
+          <div class="option-group">
+            <label>نوع الطلب:</label>
+            <div class="pill-options" id="order-type-options">
+              <button type="button" class="opt-pill active" data-val="إيجار">إيجار</button>
+              <button type="button" class="opt-pill" data-val="شراء">شراء</button>
+            </div>
+          </div>
+
+          <!-- اختيار المقاس -->
+          <div class="option-group">
+            <label>اختاري المقاس:</label>
+            <div class="pill-options" id="size-options"></div>
+          </div>
+
+          <!-- اختيار اللون -->
+          <div class="option-group">
+            <label>اللون المتاح:</label>
+            <div class="pill-options" id="color-options"></div>
+          </div>
+
+          <!-- أزرار الحجز على واتساب -->
+          <div class="modal-cta-group">
+            <button id="wa-fitting-btn" class="outline-gold-btn full-w">
+              👗 احجزي بروفة في الأتيليه
+            </button>
+            <button id="wa-order-btn" class="gold-btn full-w">
+              💬 اطلبيه / استفسري واتساب
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. نافذة دليل المقاسات (Size Guide Modal) -->
+  <div id="size-modal" class="modal hidden">
+    <div class="modal-backdrop" id="close-size-backdrop"></div>
+    <div class="modal-card small-modal glass-panel">
+      <button id="close-size-btn" class="close-btn">✖</button>
+      <h3 class="modal-heading">📏 دليل المقاسات القياسي (بالسنتيمتر)</h3>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>المقاس</th>
+            <th>محيط الصدر</th>
+            <th>محيط الوسط</th>
+            <th>محيط الأرداف</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>S</strong></td><td>84 - 88</td><td>66 - 70</td><td>90 - 94</td></tr>
+          <tr><td><strong>M</strong></td><td>88 - 92</td><td>70 - 74</td><td>94 - 98</td></tr>
+          <tr><td><strong>L</strong></td><td>92 - 98</td><td>74 - 80</td><td>98 - 104</td></tr>
+          <tr><td><strong>XL</strong></td><td>98 - 104</td><td>80 - 86</td><td>104 - 110</td></tr>
+          <tr><td><strong>XXL</strong></td><td>104 - 112</td><td>86 - 94</td><td>110 - 118</td></tr>
+        </tbody>
+      </table>
+      <p class="size-note">💡 ملحوظة: جميع الفساتين بها زيادة داخلية للتوسيع والتضييق حسب مقاسك.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
